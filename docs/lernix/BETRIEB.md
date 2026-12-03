@@ -59,7 +59,7 @@ In IServ unter *Verwaltung → System → Single-Sign-On* einen neuen OAuth/OIDC
 | Name | Trinket |
 | Redirect-URI | `https://trinket.lernix.site/auth/iserv/callback` – exakt |
 | Vertrauenswürdig | ja (kein Einwilligungsdialog bei jeder Anmeldung) |
-| Beschränkungen → Auf Scopes einschränken | `openid profile email iserv:uuid iserv:groups iserv:roles` |
+| Beschränkungen → Auf Scopes einschränken | `openid profile email iserv:uuid iserv:auth:groups:v1 iserv:roles` |
 
 **`iserv:uuid` muss von Anfang an dabei sein.** Fehlt er, fällt die App auf `sub` zurück; wird er
 später ergänzt, ändern sich alle Kennungen und jedes Konto wird neu angelegt. Client-ID und Secret
@@ -209,7 +209,7 @@ docker compose logs app | grep -i "iserv\|fehler\|error" | tail -50
 | Stand | `/opt/trinket`, Branch `main`, `COMPOSE_PROJECT_NAME=trinket`, `APP_PORT=8090`, `APP_BIND=0.0.0.0` |
 | DNS | CNAME `trinket` → `lernix.site` (→ dynamische Heim-IP, am 09.10. `217.249.90.124`) |
 | NPM | Proxy-Host `trinket.lernix.site` → `http://192.168.1.41:8090`, Let's Encrypt, Force SSL, HSTS |
-| IServ-Client | „trinket.lernix.site“, vertrauenswürdig, Scopes `openid profile email iserv:uuid iserv:groups iserv:roles`, beschränkt auf Gruppen/Rollen Lehrer + Schüler |
+| IServ-Client | „trinket.lernix.site“, vertrauenswürdig, Scopes `openid profile email iserv:uuid iserv:auth:groups:v1 iserv:roles`, beschränkt auf Gruppen/Rollen Lehrer + Schüler |
 | Client-IP hinter NPM | aus dem Heimnetz `192.168.1.1` (Hairpin-NAT), `TRUSTED_PROXIES=192.168.1.20` greift |
 | `ADMIN_IP_ALLOWLIST` | `*` (Entscheidung Marc) |
 | Firewall | keine Änderung, Port 8090 im LAN offen wie die anderen Apps |
