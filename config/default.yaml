@@ -87,6 +87,7 @@ app:
       - '/js/trinket-share.js'
       - '/vendor/cdnjs/notify/0.4.2/notify.min.js'
       - '/vendor/googleapis/angularjs/1.3.20/angular-aria.min.js'
+      - '/js/lernix-bewegung.js'   # Lernix: Bewegung wie im Portal (static/scss/_lernix-bewegung.scss)
     css:
       - '/vendor/cdnjs/highlight.js/8.0/styles/github.min.css'
       - '/vendor/cdnjs/font-awesome/4.7.0/css/font-awesome.min.css'

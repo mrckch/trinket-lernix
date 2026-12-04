@@ -1,0 +1,115 @@
+// Lernix: Bewegung und Akzentfarben wie im Lernix-Portal (lernix.site).
+// Gilt nur für die Kachel-/Listenseiten: Startseite (/home) und „Meine Trinkets“
+// (/library/trinkets). Das Skript dazu ist public/js/lernix-bewegung.js.
+// Alles Bewegte ist bei prefers-reduced-motion aus.
+
+$lx-ease: cubic-bezier(.2, .8, .2, 1);
+
+// ---------- Akzentfarbe je Kachel (setzt das Skript als --lx-accent) ----------
+body#home #recent-trinkets .item a,
+#trinkets-list > li,
+body#home .course-list > li {
+  --lx-accent: #{$primary-color};
+  -webkit-tap-highlight-color: transparent;
+}
+
+// Startseite: zuletzt bearbeitete Trinkets
+body#home #recent-trinkets .item a {
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--lx-accent) 22%, #eee);
+  transition: transform .45s $lx-ease, border-color .3s, box-shadow .3s;
+
+  .overlay {
+    background: color-mix(in srgb, var(--lx-accent) 72%, transparent);
+  }
+}
+
+// Meine Trinkets: Kacheln und Liste
+#trinkets-list > li {
+  position: relative;
+  border-color: color-mix(in srgb, var(--lx-accent) 22%, #eee);
+  transition: border-color .3s, box-shadow .3s, background-color .3s;
+}
+#trinkets-list.list-view > li {
+  border-left: 4px solid color-mix(in srgb, var(--lx-accent) 55%, transparent);
+}
+
+// Startseite: Meine Kurse
+body#home .course-list > li {
+  position: relative;
+  overflow: hidden;
+  border-left: 4px solid var(--lx-accent);
+  transition: transform .45s $lx-ease, border-color .3s, background-color .3s, box-shadow .3s;
+}
+
+// ---------- Hover (nur Maus/Trackpad) ----------
+@media (hover: hover) {
+  body#home #recent-trinkets .item a:hover {
+    transform: translateY(-4px);
+    border-color: var(--lx-accent);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .1), 0 22px 40px -24px var(--lx-accent);
+  }
+  #trinkets-list > li:hover {
+    border-color: var(--lx-accent);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .1), 0 18px 34px -22px var(--lx-accent);
+  }
+  body#home .course-list > li:hover {
+    transform: translateX(3px);
+    border-color: var(--lx-accent);
+    border-left-width: 4px;
+    background-color: color-mix(in srgb, var(--lx-accent) 10%, #fff);
+  }
+}
+
+// ---------- Antippen: Leuchten vom Finger aus (iPad hat kein Hover) ----------
+.lx-ripple {
+  position: absolute;
+  left: var(--lx-x, 50%);
+  top: var(--lx-y, 50%);
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, color-mix(in srgb, var(--lx-accent) 40%, transparent) 55%, transparent);
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+.lx-tap > .lx-ripple { animation: lx-ripple .7s $lx-ease; }
+@keyframes lx-ripple {
+  from { transform: scale(0); opacity: 1; }
+  to   { transform: scale(38); opacity: 0; }
+}
+body#home #recent-trinkets .item a.lx-tap,
+#trinkets-list > li.lx-tap {
+  border-color: var(--lx-accent);
+}
+body#home .course-list > li.lx-tap {
+  border-color: var(--lx-accent);
+  background-color: color-mix(in srgb, var(--lx-accent) 10%, #fff);
+}
+
+// ---------- Aufsteigen beim Laden und beim Hinscrollen ----------
+.lx-rise {
+  animation: lx-rise .7s $lx-ease both;
+  animation-delay: calc(var(--lx-i, 0) * 70ms + 60ms);
+}
+.lx-wait { opacity: 0; }
+.lx-wait.lx-rise { opacity: 1; }
+@keyframes lx-rise {
+  from { opacity: 0; transform: translateY(24px) scale(.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+// ---------- Ansicht wechseln (Kacheln ↔ Liste): View Transitions ----------
+::view-transition-group(*) { animation-duration: .42s; animation-timing-function: $lx-ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  body#home #recent-trinkets .item a,
+  #trinkets-list > li,
+  body#home .course-list > li { transition: none; transform: none !important; }
+  .lx-ripple { display: none; }
+  .lx-rise { animation: none; }
+  .lx-wait { opacity: 1; }
+}

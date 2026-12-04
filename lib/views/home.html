@@ -36,7 +36,7 @@
   <p>Trinkets sind kleine Programme, die direkt im Browser laufen. Hier erstellst und bearbeitest du deine Trinkets:</p>
   <ul class="medium-block-grid-3 small-block-grid-1">
   {% for trinket in trinkets %}
-    <li class="item" title="{% if trinket.name == "" %}{% else %}{{ trinket.name }}{% endif %}">
+    <li class="item" data-lang="{{ trinket.lang }}" title="{% if trinket.name == "" %}{% else %}{{ trinket.name }}{% endif %}">
       <a href="/library/trinkets/{{ trinket.shortCode }}">
         <img src="{{ trinket.snapshot }}">
         <div class="overlay">
